@@ -5,17 +5,17 @@ async function sendMessage() {
     const connection = await amqp.connect('amqp://localhost');
     const channel = await connection.createChannel();
 
-    const queue = 'fila_teste';
+    const queue = 'novo_pedido';
 
     await channel.assertQueue(queue, {
       durable: false
     });
 
-    const message = `Mensagem enviada em ${new Date()}`;
+    const produto = {id: 1, nome: 'Produto A', preco: 10.99, quantidade: 2};
+   
+    channel.sendToQueue(queue, Buffer.from(JSON.stringify(produto)));
 
-    channel.sendToQueue(queue, Buffer.from(message));
-
-    console.log('Mensagem enviada:', message);
+    console.log('Produto enviado:', produto);
 
     setTimeout(() => {
       connection.close();
